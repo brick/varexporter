@@ -330,6 +330,12 @@ echo VarExporter::export([
 ]
 ```
 
+### First-class function callables
+
+A first-class callable for a user-defined function is exported using its fully qualified name.
+For example, `formatPrice(...)` in the `Shop` namespace becomes `\Shop\formatPrice(...)`.
+The function must be available when the exported code runs. This does not cover methods or built-in functions.
+
 ### Caveats
 
 - **Functions and constants that are not explicitly namespaced**, either directly or through a `use function` or `use const` statement, **are always exported as is**. This is because the parser does not have the runtime context to check if a definition for this function or constant exists in the current namespace, and as such cannot reliably predict the behaviour of PHP's [fallback to global function/constant](https://www.php.net/manual/en/language.namespaces.fallback.php). Be really careful here if you're using namespaced functions or constants: **always explicitly import your namespaced functions and constants**, if any.

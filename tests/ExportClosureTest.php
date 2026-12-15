@@ -16,11 +16,31 @@ use Brick\VarExporter\VarExporter;
 use function Brick\VarExporter\Dummy\Functions\imported_function;
 use const Brick\VarExporter\Dummy\Constants\IMPORTED_CONSTANT;
 
+function namedFunction(): int
+{
+    return 42;
+}
+
 /**
  * Tests exporting closures.
  */
 class ExportClosureTest extends AbstractTestCase
 {
+    public function testExportFirstClassFunctionCallable(): void
+    {
+        $this->assertExportEquals('\Brick\VarExporter\Tests\namedFunction(...)', namedFunction(...));
+    }
+
+    public function testExportFirstClassMethodCallable(): void
+    {
+        $this->assertExportThrows('Expected exactly 1 closure in *, found 0.', $this->testExportFirstClassFunctionCallable(...));
+    }
+
+    public function testExportInternalFunctionCallable(): void
+    {
+        $this->assertExportThrows('Internal closures cannot be exported.', \strlen(...));
+    }
+
     public function testExportSimpleClosure(): void
     {
         $var = function() {

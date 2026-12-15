@@ -59,6 +59,10 @@ final class ClosureExporter extends ObjectExporter
             throw new ExportException('Internal closures cannot be exported.', $path);
         }
 
+        if (! $reflectionFunction->isAnonymous() && $reflectionFunction->getClosureScopeClass() === null) {
+            return ['\\' . $reflectionFunction->getName() . '(...)'];
+        }
+
         $ast = $this->parseFile($file, $path);
         $ast = $this->resolveNames($ast);
 
